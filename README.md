@@ -211,6 +211,14 @@ As principais decisões:
 - **Splash:** o Expo Go mostra a tela de carregamento dele; a splash do Lexi só aparece no app compilado.
 - **Área de toque:** o mínimo é de 44pt, como no Figma, abaixo dos 48dp recomendados no Android.
 
+## Próximos passos
+
+São objetivos de longo prazo: este é um projeto de demonstração, e é para cá que eu o levaria.
+
+- **Tutor de conversa por voz:** a IA conversa usando as palavras que você favoritou e corrige a sua pronúncia. A meta é rodar no aparelho, sem internet.
+- **O mundo como dicionário:** apontar a câmera para um objeto ou uma placa e ver a palavra em inglês sobre a imagem, com pronúncia.
+- **Mapa do seu vocabulário:** cada palavra aprendida vira um ponto ligado às outras por significado, num mapa que cresce com você e sugere a próxima.
+
 ## Créditos
 
 - Lista de palavras: [dwyl/english-words](https://github.com/dwyl/english-words) (`words_dictionary.json`).
