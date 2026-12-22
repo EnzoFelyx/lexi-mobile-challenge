@@ -211,6 +211,14 @@ The main decisions:
 - **Splash:** Expo Go shows its own loading screen; the Lexi splash only appears in the compiled app.
 - **Touch target:** the minimum is 44pt, as in the Figma, below the 48dp recommended on Android.
 
+## Next steps
+
+These are long-term goals: this is a demo project, and this is where I would take it.
+
+- **Voice conversation tutor:** AI talks with you using your favorite words and corrects your pronunciation. The goal is to run it on the device, with no internet.
+- **The world as a dictionary:** point the camera at an object or a sign and see the English word over the image, with its pronunciation.
+- **A map of your vocabulary:** each word you learn becomes a point linked to others by meaning, on a map that grows with you and suggests the next one.
+
 ## Credits
 
 - Word list: [dwyl/english-words](https://github.com/dwyl/english-words) (`words_dictionary.json`).
