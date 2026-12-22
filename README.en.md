@@ -218,3 +218,9 @@ The main decisions:
 - Definitions, phonetics and audio: [Free Dictionary API](https://dictionaryapi.dev/).
 - Fonts: [Fraunces](https://fonts.google.com/specimen/Fraunces) and [Inter](https://fonts.google.com/specimen/Inter), under the SIL Open Font License 1.1.
 - Icons: [Lucide](https://lucide.dev/).
+
+## Author
+
+**Enzo Felix** — Software engineer focused on AI
+
+[Portfolio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)

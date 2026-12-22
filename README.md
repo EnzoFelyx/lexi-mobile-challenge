@@ -218,3 +218,9 @@ As principais decisões:
 - Definições, fonética e áudio: [Free Dictionary API](https://dictionaryapi.dev/).
 - Fontes: [Fraunces](https://fonts.google.com/specimen/Fraunces) e [Inter](https://fonts.google.com/specimen/Inter), sob a SIL Open Font License 1.1.
 - Ícones: [Lucide](https://lucide.dev/).
+
+## Autor
+
+**Enzo Felix** — Engenheiro de software com foco em IA
+
+[Portfólio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
