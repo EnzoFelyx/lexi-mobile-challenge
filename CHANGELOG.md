@@ -13,6 +13,10 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 - O app roda no navegador com React Native Web, para a demonstração do portfólio: lista, detalhe, pronúncia, favoritos, histórico, tema e idioma, sem conta. O app de celular não muda. (CLAUDE.md, seção 17) (`a349c19`)
 
+### Corrigido
+
+- Na web, a pronúncia usa uma voz natural em inglês quando o áudio gravado não está disponível, no lugar da voz de efeito que o navegador escolhia no Mac. (`455c6d9`, `bfb5346`)
+
 ---
 
 ## 2026-11-06 — Etapa 7 (entrega)

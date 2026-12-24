@@ -538,6 +538,6 @@ O app roda no navegador só como demonstração, dentro do portfólio (`/demos/l
 - **Banco:** SQLite em WebAssembly (o que já vem no `expo-sqlite`), em memória, com cópia no IndexedDB. A versão web do `expo-sqlite` depende de `SharedArrayBuffer`, que exigiria isolar o site inteiro.
 - **Lista:** só as ~9 mil palavras comuns do `commonWords.json`, para abrir na hora. O app de celular continua com as 370 mil.
 - **Sem conta:** o client do Supabase não entra no build da web, que abre direto na lista, como visitante. Favoritos, histórico, tema e idioma ficam só no navegador.
-- **Significados e áudio** vêm da Free Dictionary API, direto do navegador. Sem o mp3, a voz do navegador assume.
+- **Significados e áudio** vêm da Free Dictionary API, direto do navegador. Sem o mp3, a voz do navegador assume. **2026-12-24:** o app escolhe uma voz natural em inglês (`pickEnglishVoice.ts`), porque o Chrome no Mac usava "Albert", a primeira da lista e uma voz de efeito (o autor achou a voz estranha). A lista de vozes chega atrasada no Chrome, então é pedida ao abrir o app (`browserVoices.ts`).
 - **Bibliotecas:** `react-dom` e `react-native-web`, exigidas pelo Expo para exportar para a web.
 - **Atualizar:** no repositório do portfólio, `npm run demo:lexi -- <pasta do lexi-mobile-challenge>`. O script roda `npm run build:demo` aqui e copia o resultado.
