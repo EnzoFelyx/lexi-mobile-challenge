@@ -86,7 +86,7 @@ Tudo da seção 2 (obrigatórios e os 4 diferenciais), as telas da seção 7, **
 
 ### ❌ Fora
 
-- **Web** (o template traz suporte web; será removido na etapa 1).
+- **Web como produto** (o suporte web do template saiu na etapa 1). Desde 2026-12-24, a web existe só como demonstração no portfólio (seção 17).
 - Publicação nas lojas e build instalável de iOS (exige conta paga da Apple). iOS é testado pelo **Expo Go**; Android também ganha **APK** no GitHub Releases.
 - Módulos nativos próprios (o app precisa rodar no **Expo Go**).
 - Busca, etimologia, sinônimos e outras telas além das do Figma, salvo pedido do autor.
@@ -527,3 +527,17 @@ Nos testes, `container.registerInstance(TOKENS.DictionaryService, mockService)` 
 - Commits como `EnzoFelyx`, sem rodapé `Co-Authored-By`.
 - Uma branch por etapa (`chore/project-foundation`, `feat/word-list`…), merge por PR.
 - Conventional Commits em inglês.
+
+---
+
+## 17. Versão web (demonstração do portfólio)
+
+O app roda no navegador só como demonstração, dentro do portfólio (`/demos/lexi`). O produto continua sendo o app de Android e iOS.
+
+- **2026-12-24 — App exportado pelo Expo (React Native Web)** (pedido do autor, como no Memory Game e no Pinny). As telas são as mesmas do celular; o que muda fica em arquivos `.web.ts(x)` e em `src/web/`. O `metro.config.js` troca os módulos nativos só com `platform === 'web'`, então os builds de Android e iOS não passam por ali.
+- **Banco:** SQLite em WebAssembly (o que já vem no `expo-sqlite`), em memória, com cópia no IndexedDB. A versão web do `expo-sqlite` depende de `SharedArrayBuffer`, que exigiria isolar o site inteiro.
+- **Lista:** só as ~9 mil palavras comuns do `commonWords.json`, para abrir na hora. O app de celular continua com as 370 mil.
+- **Sem conta:** o client do Supabase não entra no build da web, que abre direto na lista, como visitante. Favoritos, histórico, tema e idioma ficam só no navegador.
+- **Significados e áudio** vêm da Free Dictionary API, direto do navegador. Sem o mp3, a voz do navegador assume.
+- **Bibliotecas:** `react-dom` e `react-native-web`, exigidas pelo Expo para exportar para a web.
+- **Atualizar:** no repositório do portfólio, `npm run demo:lexi -- <pasta do lexi-mobile-challenge>`. O script roda `npm run build:demo` aqui e copia o resultado.

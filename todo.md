@@ -232,3 +232,12 @@ Decididas em 2026-11-03 (decisões do autor):
 - [x] **APK no GitHub Releases**: gerar com EAS Build (`eas build -p android --profile preview`) e anexar numa release `v1.0.0`
 - [x] Citar o APK no README, em "Como rodar" 
 - [x] Testar o APK em modo avião na primeira abertura: deve aparecer "A brief pause." com "Try again" (no Expo Go não dá, porque sem rede ele nem alcança o computador e mostra o erro dele)
+
+---
+
+## Versão web — demonstração do portfólio
+
+**Objetivo:** deixar quem visita o portfólio usar o Lexi no navegador (pedido do autor, 2026-12-24).
+
+- [x] App exportado com React Native Web, com SQLite no navegador e sem conta (CLAUDE.md, seção 17)
+- [x] Botão "Experimentar" do Lexi no portfólio
