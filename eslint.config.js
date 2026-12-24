@@ -17,6 +17,7 @@ module.exports = defineConfig([
   {
     ignores: [
       'dist/*',
+      'dist-demo/*',
       '.expo/*',
       '.claude/*',
       'coverage/*',
@@ -31,6 +32,8 @@ module.exports = defineConfig([
     rules: { '@typescript-eslint/no-explicit-any': 'error' },
   },
   {
+    // Nomes ligados no metro.config.js, só na web.
+    settings: { 'import/core-modules': ['lexi-wa-sqlite', 'lexi-wa-sqlite.wasm'] },
     plugins: { 'react-native': reactNative },
     rules: {
       'react-native/no-color-literals': 'error',

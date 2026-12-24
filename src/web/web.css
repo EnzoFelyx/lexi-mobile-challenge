@@ -1,0 +1,22 @@
+/* Só na web. O campo de texto mostra o foco na própria borda, como no celular. */
+input {
+  outline: none;
+}
+
+/* Arrastar e tocar duas vezes não selecionam o texto nem abrem o menu do navegador. */
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Palavra longa, no card e no detalhe, quebra com hífen, como no Android (a página é em inglês). */
+[role='button'],
+[role='heading'],
+h1,
+h2 {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}

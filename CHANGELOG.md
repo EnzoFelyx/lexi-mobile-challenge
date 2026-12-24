@@ -7,6 +7,14 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ---
 
+## 2026-12-24 — Versão web (demonstração do portfólio)
+
+### Adicionado
+
+- O app roda no navegador com React Native Web, para a demonstração do portfólio: lista, detalhe, pronúncia, favoritos, histórico, tema e idioma, sem conta. O app de celular não muda. (CLAUDE.md, seção 17) (`a349c19`)
+
+---
+
 ## 2026-11-06 — Etapa 7 (entrega)
 
 ### Corrigido

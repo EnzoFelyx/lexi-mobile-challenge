@@ -1,3 +1,4 @@
+import type { ComponentRef, Ref } from 'react';
 import { Text, type TextProps } from 'react-native';
 
 import { MAX_FONT_SCALE } from '@/constants/accessibility';
@@ -51,6 +52,7 @@ interface AppTextProps extends TextProps {
   variant?: TextVariant;
   tone?: TextTone;
   className?: string;
+  ref?: Ref<ComponentRef<typeof Text>>;
 }
 
 /** Texto com a tipografia do Figma: a variante junta fonte, tamanho, entrelinha e tracking. */
