@@ -11,3 +11,6 @@ export const LOADING_DOTS_MAX = 3;
 export const FAVORITE_BURST_IN_MS = 180;
 export const FAVORITE_BURST_HOLD_MS = 350;
 export const FAVORITE_BURST_OUT_MS = 250;
+
+/** Entrada e saída das telas e da folha na web (no celular, o tempo é do sistema). */
+export const SCREEN_TRANSITION_MS = 280;

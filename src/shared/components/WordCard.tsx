@@ -3,7 +3,7 @@ import { Pressable } from 'react-native';
 
 import { DICTIONARY_LANGUAGE } from '@/constants/accessibility';
 import { useTexts } from '@/i18n/useTexts';
-import { AppText } from '@/shared/components/AppText';
+import { FittedText } from '@/shared/components/FittedText';
 
 // Palavras longas quebram em até 2 linhas no tamanho do Figma (cabem quase todas: ~8 letras
 // por linha). Só as raríssimas com mais de ~16 letras encolhem, até este fator.
@@ -44,17 +44,16 @@ export const WordCard = memo(function WordCard({
       onPress={handlePress}
       className={`h-word-card justify-center rounded-md border border-border p-md active:opacity-80 ${isDimmed ? 'bg-surface-muted' : 'bg-surface'}`}
     >
-      <AppText
+      <FittedText
         variant="headwordCard"
         tone={isDimmed ? 'secondary' : 'primary'}
         numberOfLines={MAX_LINES}
-        adjustsFontSizeToFit
         minimumFontScale={MIN_FONT_SCALE}
         android_hyphenationFrequency="full"
         textBreakStrategy="highQuality"
       >
         {word}
-      </AppText>
+      </FittedText>
     </Pressable>
   );
 });

@@ -158,6 +158,8 @@ export const ptBR: Texts = {
       message: 'Entre para salvar seus favoritos e o histórico na sua conta.',
       logIn: 'Entrar',
       createAccount: 'Criar conta',
+      webMessage:
+        'Nesta demonstração, seus favoritos e o histórico ficam só neste navegador. A conta existe no app de celular.',
     },
     account: {
       title: 'Suas palavras, com você.',

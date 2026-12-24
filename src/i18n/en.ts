@@ -155,6 +155,8 @@ export const en = {
       message: 'Log in to save your favorites and history to your account.',
       logIn: 'Log in',
       createAccount: 'Create account',
+      webMessage:
+        'In this demo, your favorites and history stay only in this browser. Accounts are in the phone app.',
     },
     account: {
       title: 'Your words, with you.',
