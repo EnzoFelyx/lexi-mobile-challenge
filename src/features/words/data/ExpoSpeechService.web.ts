@@ -4,20 +4,40 @@ import { injectable } from 'tsyringe';
 import { logger } from '@/shared/utils/logger';
 
 import type { SpeechService } from '../domain/PronunciationAudio';
+import { loadBrowserVoices } from './browserVoices';
 import { pickEnglishVoice } from './pickEnglishVoice';
 
 const SPEECH_LANGUAGE = 'en-US';
 
+// Pedida ao abrir o app, para a lista já estar pronta no primeiro toque.
+void loadBrowserVoices(window.speechSynthesis);
+
 /** Na web, a voz é escolhida aqui: a que o navegador usa por padrão pode ser uma voz de efeito. */
 @injectable()
 export class ExpoSpeechService implements SpeechService {
-  constructor() {
-    // O Chrome carrega a lista depois do primeiro pedido: pedir já deixa as vozes prontas no toque.
-    window.speechSynthesis?.getVoices();
-  }
+  /** Encerra a leitura que ainda espera a lista de vozes. */
+  private cancelPending: (() => void) | null = null;
 
   speak(text: string, onFinish: () => void): void {
-    const voice = pickEnglishVoice(window.speechSynthesis?.getVoices() ?? []);
+    let isCancelled = false;
+    this.cancelPending = () => {
+      isCancelled = true;
+      onFinish();
+    };
+    void loadBrowserVoices(window.speechSynthesis).then((voices) => {
+      if (isCancelled) {
+        return;
+      }
+      this.cancelPending = null;
+      this.speakNow(text, pickEnglishVoice(voices), onFinish);
+    });
+  }
+
+  private speakNow(
+    text: string,
+    voice: SpeechSynthesisVoice | undefined,
+    onFinish: () => void,
+  ): void {
     Speech.speak(text, {
       language: voice?.lang ?? SPEECH_LANGUAGE,
       voice: voice?.voiceURI,
@@ -31,6 +51,8 @@ export class ExpoSpeechService implements SpeechService {
   }
 
   stop(): void {
+    this.cancelPending?.();
+    this.cancelPending = null;
     void Speech.stop();
   }
 }
