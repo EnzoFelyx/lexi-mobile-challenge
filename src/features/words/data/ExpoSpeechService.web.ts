@@ -12,6 +12,10 @@ const SPEECH_LANGUAGE = 'en-US';
 // Pedida ao abrir o app, para a lista já estar pronta no primeiro toque.
 void loadBrowserVoices(window.speechSynthesis);
 
+// As vozes do Google são geradas na internet: sem conexão, ficam só as instaladas no aparelho.
+const availableVoices = (voices: SpeechSynthesisVoice[]) =>
+  navigator.onLine ? voices : voices.filter((voice) => voice.localService);
+
 /** Na web, a voz é escolhida aqui: a que o navegador usa por padrão pode ser uma voz de efeito. */
 @injectable()
 export class ExpoSpeechService implements SpeechService {
@@ -29,7 +33,7 @@ export class ExpoSpeechService implements SpeechService {
         return;
       }
       this.cancelPending = null;
-      this.speakNow(text, pickEnglishVoice(voices), onFinish);
+      this.speakNow(text, pickEnglishVoice(availableVoices(voices)), onFinish);
     });
   }
 

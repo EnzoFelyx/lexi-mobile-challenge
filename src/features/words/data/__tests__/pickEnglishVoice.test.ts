@@ -9,6 +9,12 @@ describe('pickEnglishVoice', () => {
     expect(pickEnglishVoice(voices)?.name).toBe('Samantha');
   });
 
+  it('prefers the Google voice, because a Mac in Portuguese may read Samantha as Luciana', () => {
+    const voices = [voice('Daniel', 'en-GB'), voice('Samantha'), voice('Google US English')];
+
+    expect(pickEnglishVoice(voices)?.name).toBe('Google US English');
+  });
+
   it('accepts the enhanced version of a preferred voice', () => {
     expect(pickEnglishVoice([voice('Albert'), voice('Samantha (Enhanced)')])?.name).toBe(
       'Samantha (Enhanced)',
