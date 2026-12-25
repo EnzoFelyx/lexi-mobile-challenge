@@ -16,6 +16,7 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ### Corrigido
 
 - Na web, a pronúncia usa uma voz natural em inglês quando o áudio gravado não está disponível, no lugar da voz de efeito que o navegador escolhia no Mac. (`455c6d9`, `bfb5346`)
+- Na web, a pronúncia no Chrome sai em inglês também em Macs em português, onde a voz Samantha lia as palavras com pronúncia brasileira. (`a705952`)
 
 ---
 
