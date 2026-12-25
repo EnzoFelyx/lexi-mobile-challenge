@@ -9,11 +9,12 @@ export interface BrowserVoice {
 const PREFERRED_VOICES = [
   'Microsoft Aria',
   'Microsoft Jenny',
-  'Samantha',
+  // Antes da Samantha: num Mac em português, a Samantha e o Daniel leem com a voz da Luciana.
   'Google US English',
+  'Samantha',
   'Microsoft Zira',
-  'Daniel',
   'Karen',
+  'Daniel',
 ];
 
 // O Android escreve o idioma com sublinhado ("en_US").
