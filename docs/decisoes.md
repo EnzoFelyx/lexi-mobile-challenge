@@ -40,3 +40,21 @@ As principais decisões:
 - **Interface em inglês por padrão, com opção de português.** O wireframe do desafio mistura idiomas (abas e "Meanings" em inglês, "Voltar/Próximo" em português). Como todas as definições, exemplos e classes gramaticais da Free Dictionary API vêm em inglês, o padrão é inglês, por consistência; "Previous/Next" mantêm a função do wireframe. Em Ajustes dá para trocar os textos do app para português; o conteúdo da API continua em inglês.
 - **Detalhe em tela cheia abaixo do Android 13.** A folha nativa não abriu num Android 12 real, então, abaixo do Android 13, o detalhe abre como modal.
 - **Acessibilidade.** O contraste AA da WCAG é conferido por um teste em cada par de cores, e o texto secundário do tema claro foi escurecido um pouco em relação ao Figma para passar no trilho das abas. A fonte do sistema escala até 200% (130% no header, nas abas e na barra do detalhe), e o app respeita "Reduzir movimento".
+
+## Outros limites
+
+- **Barra de rolagem rápida:** cobre só as palavras já carregadas; arrastando até o fim, a próxima página entra como na rolagem normal.
+- **iOS 26:** a folha do detalhe cresce um pouco ao ser tocada. É um comportamento do sistema, sem opção para desligar.
+- **Splash:** o Expo Go mostra a tela de carregamento dele; a splash do Lexi só aparece no app compilado.
+
+## Pastas
+
+```text
+src/
+  app/        # rotas do Expo Router (finas: só compõem as telas)
+  features/   # words, favorites, history, auth, sync, settings → domain / data / hooks / components
+  core/       # tema, container de injeção, clients do banco e do Supabase
+  shared/     # componentes, hooks e utilitários reutilizáveis
+  i18n/       # todos os textos da interface, em inglês e português
+  constants/  # valores nomeados (tamanho da página, altura da folha…)
+```

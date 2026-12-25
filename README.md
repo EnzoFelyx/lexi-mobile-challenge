@@ -54,14 +54,6 @@ O erro 404 da API nem sempre é definitivo: "every" chegou a responder 404 por c
 
 **O que pesou:** esconder a palavra deixaria a lista mais limpa, mas sumiria com palavras que existem.
 
-### Login na primeira tela, com saída
-
-O login aparece primeiro, porque a conta é um diferencial do desafio, e ao lado dele há a opção de continuar como visitante. A escolha fica salva.
-
-**O que pesou:** nenhum caso de uso exige conta, então bloquear o app atrás de um cadastro seria um obstáculo sem motivo.
-
-As outras decisões, o design e o processo pedido pelo desafio estão em [docs/decisoes.md](docs/decisoes.md).
-
 ## Qualidade
 
 - **Mais de 400 testes** unitários e de componentes. Os repositórios usam SQL real, num SQLite em memória.
@@ -74,57 +66,16 @@ As outras decisões, o design e o processo pedido pelo desafio estão em [docs/d
 
 **No Android, o caminho mais rápido é o APK:** baixe o [`lexi-v1.0.0.apk`](https://github.com/EnzoFelyx/lexi-mobile-challenge/releases/download/v1.0.0/lexi-v1.0.0.apk) da [release v1.0.0](https://github.com/EnzoFelyx/lexi-mobile-challenge/releases/tag/v1.0.0) e instale. O login já vem configurado; o Android pode pedir permissão para instalar um app fora da loja.
 
-**No iOS, ou para rodar o código, use o Expo Go.** Requisitos: [Node.js](https://nodejs.org/) 22.13 ou mais novo e o app **Expo Go** (SDK 58) num aparelho Android ou iOS.
-
-**1. Instale o projeto:**
+**No iOS, ou para rodar o código,** use o Expo Go (SDK 58) e o [Node.js](https://nodejs.org/) 22.13 ou mais novo:
 
 ```bash
 git clone https://github.com/EnzoFelyx/lexi-mobile-challenge.git
 cd lexi-mobile-challenge
 npm install
-```
-
-**2. Para testar o login, crie um arquivo `.env` na raiz com este conteúdo:**
-
-```bash
-EXPO_PUBLIC_SUPABASE_URL=https://fyefcdlvxjvepapyqyvr.supabase.co
-EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_DJVAHqPRbgFKmGVm9mMZUQ_LAXW1eT5
-```
-
-Esta chave é pública por natureza: ela identifica o projeto, e o RLS garante que cada usuário só acesse os próprios dados. Crie uma conta com qualquer e-mail, porque não há confirmação. Sem o `.env`, o app funciona normalmente, mas só como visitante.
-
-**3. Inicie o app:**
-
-```bash
 npx expo start
 ```
 
-Escaneie o QR code com a câmera (iOS) ou pelo Expo Go (Android). O celular e o computador precisam estar na mesma rede; se não estiverem, use `npx expo start --tunnel`.
-
-A primeira abertura precisa de internet para baixar a lista de palavras, o que só acontece uma vez.
-
-<details>
-<summary><b>Usar o seu próprio Supabase</b></summary>
-
-O projeto acima usa o plano gratuito, que pode ser pausado por inatividade. Nesse caso, o login fica indisponível e o resto do app continua funcionando. Para usar um projeto seu:
-
-1. Crie um projeto no [Supabase](https://supabase.com/) e rode no SQL Editor o arquivo de [`supabase/migrations/`](supabase/migrations/).
-2. Em **Authentication**, desligue a confirmação de e-mail.
-3. Copie o `.env.example` para `.env` e preencha com a URL e a publishable key do projeto (botão **Connect** no painel). Nunca use a `secret` ou `service_role` key.
-4. Reinicie com `npx expo start -c`.
-
-</details>
-
-### Scripts
-
-| Comando | O que faz |
-| --- | --- |
-| `npm start` | Sobe o servidor de desenvolvimento (Expo Go) |
-| `npm run lint` | ESLint + Prettier |
-| `npm run typecheck` | Checagem de tipos do TypeScript |
-| `npm test` | Testes unitários e de componentes |
-| `npm run format` | Formata o código com o Prettier |
-| `npm run db:generate` | Gera as migrations do banco local a partir do schema |
+Escaneie o QR code com o celular na mesma rede. A primeira abertura precisa de internet, para baixar a lista de palavras. Sem configurar nada, o app roda como visitante; para testar o login, siga o passo do `.env` em [docs/como-rodar.md](docs/como-rodar.md).
 
 ## Stack e estrutura
 
@@ -143,25 +94,12 @@ O projeto acima usa o plano gratuito, que pode ser pausado por inatividade. Ness
 
 Pastas por funcionalidade, com camadas dentro de cada uma. A interface só conhece as interfaces do `domain`; o container de injeção escolhe a implementação.
 
-```text
-src/
-  app/        # rotas do Expo Router (finas: só compõem as telas)
-  features/   # words, favorites, history, auth, sync, settings → domain / data / hooks / components
-  core/       # tema, container de injeção, clients do banco e do Supabase
-  shared/     # componentes, hooks e utilitários reutilizáveis
-  i18n/       # todos os textos da interface, em inglês e português
-  constants/  # valores nomeados (tamanho da página, altura da folha…)
-```
-
 O contexto do projeto fica no [CLAUDE.md](CLAUDE.md), as regras de código no [REGRAS.md](REGRAS.md), o enunciado do desafio no [CHALLENGE.md](CHALLENGE.md) e o histórico no [CHANGELOG.md](CHANGELOG.md).
 
 ## Limites conhecidos
 
 - **Free Dictionary API:** tem limite de requisições por IP. Ao atingi-lo, o app mostra uma mensagem própria e não repete a chamada sozinho. O servidor de áudio também pode ficar fora do ar; nesse caso, a voz do aparelho assume.
 - **Sair da conta sem conexão:** o app tenta enviar os dados por até 3 segundos. Se não conseguir, eles ficam guardados no aparelho, sem aparecer para ninguém, e são enviados no próximo login dessa conta.
-- **Barra de rolagem rápida:** cobre só as palavras já carregadas; arrastando até o fim, a próxima página entra como na rolagem normal.
-- **iOS 26:** a folha do detalhe cresce um pouco ao ser tocada. É um comportamento do sistema, sem opção para desligar.
-- **Splash:** o Expo Go mostra a tela de carregamento dele; a splash do Lexi só aparece no app compilado.
 - **Área de toque:** o mínimo é de 44pt, como no Figma, abaixo dos 48dp recomendados no Android.
 - **Sem testes de ponta a ponta:** o prazo do desafio foi para os testes unitários e de componentes.
 

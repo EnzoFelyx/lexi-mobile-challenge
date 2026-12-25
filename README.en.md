@@ -54,14 +54,6 @@ The API's 404 isn't always final: "every" once returned a 404 because of a cache
 
 **The trade-off:** hiding the word would make the list cleaner, but it would also hide words that exist.
 
-### Login on the first screen, with a way out
-
-The login comes first, because accounts are a bonus item of the challenge, and next to it there is an option to continue as a guest. The choice is saved.
-
-**The trade-off:** no use case requires an account, so locking the app behind a sign-up would be an obstacle for no reason.
-
-The other decisions, the design, and the process the challenge asked for are in [docs/decisions.md](docs/decisions.md).
-
 ## Quality
 
 - **Over 400 tests**, unit and component. The repositories use real SQL, on an in-memory SQLite.
@@ -74,57 +66,16 @@ The other decisions, the design, and the process the challenge asked for are in 
 
 **On Android, the fastest way is the APK:** download [`lexi-v1.0.0.apk`](https://github.com/EnzoFelyx/lexi-mobile-challenge/releases/download/v1.0.0/lexi-v1.0.0.apk) from the [v1.0.0 release](https://github.com/EnzoFelyx/lexi-mobile-challenge/releases/tag/v1.0.0) and install it. Login is already configured; Android may ask for permission to install an app from outside the store.
 
-**On iOS, or to run the code, use Expo Go.** Requirements: [Node.js](https://nodejs.org/) 22.13 or newer and the **Expo Go** app (SDK 58) on an Android or iOS device.
-
-**1. Install the project:**
+**On iOS, or to run the code,** use Expo Go (SDK 58) and [Node.js](https://nodejs.org/) 22.13 or newer:
 
 ```bash
 git clone https://github.com/EnzoFelyx/lexi-mobile-challenge.git
 cd lexi-mobile-challenge
 npm install
-```
-
-**2. To test the login, create a `.env` file at the root with this content:**
-
-```bash
-EXPO_PUBLIC_SUPABASE_URL=https://fyefcdlvxjvepapyqyvr.supabase.co
-EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_DJVAHqPRbgFKmGVm9mMZUQ_LAXW1eT5
-```
-
-This key is public by design: it identifies the project, and RLS ensures that each user can only access their own data. Create an account with any email, since there is no confirmation. Without the `.env`, the app works normally, but only as a guest.
-
-**3. Start the app:**
-
-```bash
 npx expo start
 ```
 
-Scan the QR code with the camera (iOS) or with Expo Go (Android). The phone and the computer must be on the same network; otherwise use `npx expo start --tunnel`.
-
-The first launch needs internet to download the word list, which only happens once.
-
-<details>
-<summary><b>Using your own Supabase</b></summary>
-
-The project above is on the free plan, which can be paused for inactivity. If that happens, login is unavailable and the rest of the app keeps working. To use your own project:
-
-1. Create a project on [Supabase](https://supabase.com/) and run the file in [`supabase/migrations/`](supabase/migrations/) in the SQL Editor.
-2. Under **Authentication**, turn off email confirmation.
-3. Copy `.env.example` to `.env` and fill in the project URL and publishable key (**Connect** button on the dashboard). Never use the `secret` or `service_role` key.
-4. Restart with `npx expo start -c`.
-
-</details>
-
-### Scripts
-
-| Command | What it does |
-| --- | --- |
-| `npm start` | Starts the dev server (Expo Go) |
-| `npm run lint` | ESLint + Prettier |
-| `npm run typecheck` | TypeScript type checking |
-| `npm test` | Unit and component tests |
-| `npm run format` | Formats the code with Prettier |
-| `npm run db:generate` | Generates the local database migrations from the schema |
+Scan the QR code with the phone on the same network. The first launch needs internet, to download the word list. With no setup, the app runs as a guest; to test the login, follow the `.env` step in [docs/running.md](docs/running.md).
 
 ## Stack and structure
 
@@ -143,25 +94,12 @@ The project above is on the free plan, which can be paused for inactivity. If th
 
 Folders by feature, with layers inside each one. The UI only knows the `domain` interfaces; the injection container picks the implementation.
 
-```text
-src/
-  app/        # Expo Router routes (thin: they only compose screens)
-  features/   # words, favorites, history, auth, sync, settings → domain / data / hooks / components
-  core/       # theme, injection container, database and Supabase clients
-  shared/     # reusable components, hooks, and utils
-  i18n/       # all UI strings, in English and Portuguese
-  constants/  # named values (page size, sheet height…)
-```
-
 The project context is in [CLAUDE.md](CLAUDE.md), the code rules in [REGRAS.md](REGRAS.md), the challenge description in [CHALLENGE.md](CHALLENGE.md), and the history in [CHANGELOG.md](CHANGELOG.md) (mostly in Portuguese).
 
 ## Known limits
 
 - **Free Dictionary API:** it limits requests per IP. When the limit is reached, the app shows its own message and does not retry by itself. The audio server can also be down; in that case, the device voice takes over.
 - **Logging out with no connection:** the app tries to send the data for up to 3 seconds. If it cannot, the data stays on the device, hidden from everyone, and is sent on that account's next login.
-- **Fast scrollbar:** it only covers the words already loaded; dragging to the end loads the next page as normal scrolling does.
-- **iOS 26:** the detail sheet grows a little when touched. This is system behavior, with no option to turn it off.
-- **Splash:** Expo Go shows its own loading screen; the Lexi splash only appears in the compiled app.
 - **Touch target:** the minimum is 44pt, as in the Figma, below the 48dp recommended on Android.
 - **No end-to-end tests:** the challenge deadline went to unit and component tests.
 

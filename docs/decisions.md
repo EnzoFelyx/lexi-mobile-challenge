@@ -40,3 +40,21 @@ The main decisions:
 - **English interface by default, with a Portuguese option.** The challenge wireframe mixes languages (tabs and "Meanings" in English, "Voltar/Próximo" in Portuguese). Since every definition, example and part of speech from the Free Dictionary API is in English, the default is English, for consistency; "Previous/Next" keep the wireframe's function. Settings can switch the app's own texts to Portuguese; the API content stays in English.
 - **Full-screen detail below Android 13.** The native sheet did not open on a real Android 12 device, so below Android 13 the detail opens as a modal.
 - **Accessibility.** WCAG AA contrast is checked by a test on every color pair, and the light secondary text was slightly darkened from the Figma value to pass on the tab rail. The system font scales up to 200% (130% in the header, tabs and detail toolbar), and the app respects "Reduce motion".
+
+## Other limits
+
+- **Fast scrollbar:** it only covers the words already loaded; dragging to the end loads the next page as normal scrolling does.
+- **iOS 26:** the detail sheet grows a little when touched. This is system behavior, with no option to turn it off.
+- **Splash:** Expo Go shows its own loading screen; the Lexi splash only appears in the compiled app.
+
+## Folders
+
+```text
+src/
+  app/        # Expo Router routes (thin: they only compose screens)
+  features/   # words, favorites, history, auth, sync, settings → domain / data / hooks / components
+  core/       # theme, injection container, database and Supabase clients
+  shared/     # reusable components, hooks, and utils
+  i18n/       # all UI strings, in English and Portuguese
+  constants/  # named values (page size, sheet height…)
+```
