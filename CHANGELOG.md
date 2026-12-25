@@ -12,6 +12,7 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ### Documentação
 
 - README mais curto, em PT e EN, com o link para testar no navegador no topo. As decisões técnicas foram para `docs/decisoes.md` e `docs/decisions.md`. (`1136ca1`)
+- O passo a passo completo para rodar foi para `docs/como-rodar.md` e `docs/running.md`, e o README ficou só com o caminho curto. (`5de2634`)
 
 ---
 
